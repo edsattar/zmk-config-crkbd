@@ -9,17 +9,24 @@
 #include <dt-bindings/zmk/keys.h>
 
 / {
+    combos {
+        compatible = "zmk,combos";
+
+        // On Function, press J and K together to grant Studio access.
+        studio_unlock_combo {
+            timeout-ms = <65>;
+            key-positions = <19 20>;
+            layers = <3>;
+            bindings = <&studio_unlock>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
+        // Tap the middle thumbs for Tab or Backspace. Hold for Lower or Raise.
         default_layer {
-            // -----------------------------------------------------------------------------------------
-            // |  TAB |  Q  |  W  |  E  |  R  |  T  |   |  Y  |  U   |  I  |  O  |  P  | BKSP |
-            // | CTRL |  A  |  S  |  D  |  F  |  G  |   |  H  |  J   |  K  |  L  |  ;  |  '   |
-            // | SHFT |  Z  |  X  |  C  |  V  |  B  |   |  N  |  M   |  ,  |  .  |  /  | ESC  |
-            //                    | GUI | LWR | SPC |   | ENT | RSE  | ALT |
-
-            label = "Base";
+            display-name = "Base";
             bindings = <
 &kp TAB        &kp Q  &kp W  &kp E         &kp R      &kp T              &kp Y             &kp U       &kp I         &kp O    &kp P      &kp BACKSPACE
 &mt LCTRL ESC  &kp A  &kp S  &kp D         &kp F      &kp G              &kp H             &kp J       &kp K         &kp L    &kp SEMI   &kp SQT
@@ -28,14 +35,9 @@
             >;
         };
 
+        // Phone keypad on WER, SDF and XCV. Lower + A clears the current Bluetooth pairing.
         lower_layer {
-            // -----------------------------------------------------------------------------------------
-            // |  TAB |  1  |  2  |  3  |  4  |  5  |   |  6  |  7  |  8  |  9  |  0  | BKSP |
-            // | BTCLR| BT1 | BT2 | BT3 | BT4 | BT5 |   | LFT | DWN |  UP | RGT |     |      |
-            // | SHFT |     |     |     |     |     |   |     |     |     |     |     |      |
-            //                    |BTCLR|     | SPC |   | ENT |     | ALT |
-
-            label = "Lower";
+            display-name = "Lower";
             bindings = <
 &trans  &bt BT_NXT  &kp N1  &kp N2        &kp N3  &kp C_NEXT    &trans      &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &trans     &trans  &trans
 &trans  &bt BT_CLR  &kp N4  &kp N5        &kp N6  &kp C_PP      &kp LEFT    &kp DOWN              &kp UP                &kp RIGHT  &trans  &trans
@@ -44,14 +46,9 @@
             >;
         };
 
+        // Hold the middle right thumb for punctuation and symbols.
         raise_layer {
-            // -----------------------------------------------------------------------------------------
-            // |  TAB |  !  |  @  |  #  |  $  |  %  |   |  ^  |  &  |  *  |  (  |  )  | BKSP |
-            // | CTRL |     |     |     |     |     |   |  -  |  =  |  [  |  ]  |  \  |  `   |
-            // | SHFT |     |     |     |     |     |   |  _  |  +  |  {  |  }  | "|" |  ~   |
-            //                    | GUI |     | SPC |   | ENT |     | ALT |
-
-            label = "Raise";
+            display-name = "Raise";
             bindings = <
 &trans  &kp TILDE  &kp EXCL       &kp AT        &kp HASH   &trans    &kp LBKT        &kp RBKT         &kp UNDERSCORE  &kp PLUS          &kp DOUBLE_QUOTES  &trans
 &trans  &kp GRAVE  &kp DOLLAR     &kp PERCENT   &kp CARET  &trans    &kp LPAR        &kp RPAR         &kp MINUS       &kp EQUAL         &kp APOS           &trans
@@ -60,6 +57,7 @@
             >;
         };
 
+        // Hold Lower first, then the middle right thumb. T, G and B give F12, F11 and F10.
         function_layer {
             bindings = <
 &trans  &kp F13  &kp F1  &kp F2  &kp F3  &kp F12    &trans  &trans  &trans  &trans  &trans  &trans
@@ -67,10 +65,10 @@
 &trans  &kp F15  &kp F7  &kp F8  &kp F9  &kp F10    &trans  &trans  &trans  &trans  &trans  &trans
                          &trans  &trans  &trans     &trans  &trans  &trans
             >;
-
-            label = "Function";
+            display-name = "Function";
         };
 
+        // Dedicated Ctrl and Space for gaming. Lower + far-right thumb enters. Far-right thumb exits.
         gaming_no_hold_tap {
             bindings = <
 &kp TAB    &kp Q  &kp W  &kp E     &kp R      &kp T        &kp Y    &kp U          &kp I      &kp O    &kp P     &trans
@@ -78,8 +76,7 @@
 &kp LSHFT  &kp Z  &kp X  &kp C     &kp V      &kp B        &kp N    &kp M          &kp COMMA  &kp DOT  &kp FSLH  &trans
                          &kp LALT  &kp LCTRL  &kp SPACE    &kp RET  &kp BACKSPACE  &to 0
             >;
-
-            label = "Gaming";
+            display-name = "Gaming";
         };
     };
 };

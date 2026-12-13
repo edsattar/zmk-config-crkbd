@@ -1,20 +1,10 @@
-# This file generates the GitHub Actions matrix
-# For simple board + shield combinations, add them
-# to the top level board and shield arrays, for more
-# control, add individual board + shield combinations to
-# the `include` property, e.g:
-#
-# board: [ "nice_nano_v2" ]
-# shield: [ "corne_left", "corne_right" ]
-# include:
-#   - board: bdn9_rev2
-#   - board: nice_nano_v2
-#     shield: reviung41
-#
----
-
+# SuperMini nRF52840, Corne 42. Only the left half communicates with the host.
 include:
   - board: nice_nano_v2
-    shield: corne_left
+    shield: corne_left raw_hid_adapter
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=y
+    artifact-name: Corne-LEFT-KeyPeek
   - board: nice_nano_v2
     shield: corne_right
+    artifact-name: Corne-RIGHT
