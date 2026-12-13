@@ -1,88 +1,38 @@
-# Corne ZMK setup
-This repo is suitable for general corne. 
+# Corne 42 · OLED
 
-## Repo to go
-1. Corne 42keys with niceview, please fork [42-niceview](https://github.com/superxc3/zmk-config-crkbd/tree/42-niceview).
-2. Corne 42keys with oled, please fork [master](https://github.com/superxc3/zmk-config-crkbd/tree/master). 
+[Edit this layout in CustomKeymap](https://customkeymap.com/?load=https%3A%2F%2Fraw.githubusercontent.com%2Fedsattar%2Fzmk-config-crkbd%2Fmaster%2Fconfig%2Fcorne.keymap&view=single&layer=0) · [Download a build](https://github.com/edsattar/zmk-config-crkbd/actions/workflows/build.yml?query=branch%3Amaster) · [Get KeyPeek](https://github.com/srwi/keypeek/releases/latest)
 
-</br>
+The saved layout lives in [config/corne.keymap](config/corne.keymap) on `master`. Each half uses a SuperMini nRF52840 controller and an OLED. The left half connects to the computer over Bluetooth or USB and sends key and layer events to the KeyPeek overlay.
 
-## First time bluetooth connection
-Please test before flashing to avoid complicating troubleshoot procedure.
-![ble keyboard corne](https://user-images.githubusercontent.com/79617315/230918198-c6b5562f-e7e5-463d-b915-6c299875f332.jpg)
+## Using the five layers
 
-</br>
+| Layer | How to get there | What to try |
+| --- | --- | --- |
+| 0 · Base | Default | Tap the middle left thumb for Tab or the middle right thumb for Backspace. |
+| 1 · Lower | Hold the middle left thumb | W E R, S D F and X C V form a phone keypad. The far-left thumb types 0. H J K L are arrows. |
+| 2 · Raise | Hold the middle right thumb | S gives `$` and D gives `%` on a US layout. |
+| 3 · Function | Hold the middle left thumb first, then hold the middle right thumb | The number pad becomes F1–F9. T, G and B give F12, F11 and F10. Q, A and Z give F13–F15. |
+| 4 · Gaming | Hold Lower and tap the far-right thumb, then release both | Dedicated Ctrl and Space. Tap the far-right thumb again to return to Base. |
 
-## Key remap
-After you make sure that the board can be connected and every key is registering, you can proceed to remap the keys according to your needs.
+Release the held thumb keys to leave Lower, Raise or Function. **Lower + A clears the current Bluetooth pairing.** Use only when intentionally removing that pairing.
 
-### Steps
-|![1fork](https://github.com/superxc3/zmk-config-crkbd/assets/79617315/c1d1d583-d07d-4178-bc88-3ae4230202e6)|
-|:--:|
-|1. Please fork this repo for oled display or [niceview](https://github.com/typeractivexyz/corne-wireless-view-zmk-config).|
+## Save and install a change
 
-|![2 githubsignin](https://github.com/superxc3/zmk-config-crkbd/assets/79617315/53f00200-1405-48dd-85db-231bd4cf28db)|
-|:--:|
-|2. Go to [keymap editor](https://nickcoutsos.github.io/keymap-editor/) to edit keymap.	Choose Github from the list. 3. Sign in your github account.|
+1. Open a fresh copy of the layout in CustomKeymap. Make the change and choose **Commit to GitHub**. Check the target is `edsattar/zmk-config-crkbd`, branch `master`, path `config/corne.keymap`. If you use the file download instead, replace that file in GitHub and commit it.
+2. In **Actions**, open the successful run for that commit. Download the **firmware** artifact and extract the ZIP.
+3. For a layout change, connect the **left** half with a USB data cable. Double-tap its reset button. Copy only `Corne-LEFT-KeyPeek.uf2` to the bootloader drive and let it restart.
+4. For a new pair or a change to the firmware on both halves, flash `Corne-RIGHT.uf2` to the right half first, then flash the left. Never swap the two files.
 
-|![3](https://github.com/superxc3/zmk-config-crkbd/assets/79617315/69422119-67fd-4c99-99bf-5a27e0ba2fab)|
-|:-|
-| 4. Choose github repo you just forked in 1. (for advanced users with mousekey supports make sure you choose the correct branch)|
-| 5. Start edit your keymap, after finish click SAVE. |
-|![image](https://github.com/superxc3/zmk-config-crkbd/assets/79617315/ad01038c-450a-40eb-826e-58a48b027377)|
-| 6. For advanced users with mouse keys, please refer to [Keycode](https://github.com/urob/zmk-config/blob/upstream-mouse/config/mouse.dtsi). Head to `corne.keymap` and key in mouse keycode. You can refer to layer 7 in Keymap Editor for some samples. |
-| 7. Click save or commit changes. If it does not auto run, Go to `Actions`, click `Build`, `Run workflow`|
+The keycode spellings are chosen for the editor. For example, ZMK defines `DLLR` as an alias of `DOLLAR`. Both send Shift+4.
 
-|![4](https://github.com/superxc3/zmk-config-crkbd/assets/79617315/e56acc85-680d-41fc-a6ad-b10fc1767a37)|
-|:--:|
-|8. Click firmware and extract the two uf2 out. Drop to left and right respectively.|
+## KeyPeek
 
+Connect the left half by USB for the first test. Open KeyPeek Desktop and select **Corne**. If locked, enter Function and press **J + K** together at their normal physical positions. Release all keys and retry the connection. The unlock shortcut only works on Function. Choose **Bottom** to centre the overlay. Hold Lower or Raise and watch the layer change.
 
+Try Bluetooth after USB works. If typing works but KeyPeek cannot find the wireless keyboard, Windows may need a new pairing to discover the additional HID interface. Keep USB available. There is no need to reset both halves for a layout edit.
 
-</br>
+Use KeyPeek for the overlay and CustomKeymap for saved edits. [ZMK Studio](https://zmk.studio/) and the KeyPeek editor can also write directly to the keyboard. Those changes can override the compiled layout and do not sync back to GitHub. Save any changes you want to keep before using **Restore Stock Settings** in Studio to return to the flashed keymap.
 
-## Flashing uf2 to split
-You may refer to the [demo](https://drive.google.com/file/d/1_iiBsk6CXnIYhRzzQHDtAJCxdc7E1w-u/view?usp=sharing) for flashing procedure. Details as follow:
-1. Connect left and right splits to your pc (both connect together using type c cable). 
-2. Put right into bootloader mode (press the reset button), one window is popped out showing "nicenano" folder. Dont do anything yet, remember this folder as right split. 
-3. Now press reset button on your left split, one window will be popped out as previous step.
-4. Drag left and right uf2 to respective folders.
-5. Do not disconnect right split yet. 
-6. Remove left split from type c cable. Proceed to `First time bluetooth connection` to connect your board to pc. If successfully connected, you shall able to type without cable now. 
-8. If so, remove the right split from type c cable. Both should be working good now!
-9. If you dont have extra usb c cable...You can do left first, then quickly move to right so the right can sync with left.
+## Build details
 
-</br>
-
-## Common Issues and Troubleshooting
-1. [Mac or Window OS connected but not responding](https://zmk.dev/docs/features/bluetooth#macos-connected-but-not-working), this is working for Bluetooth 5.2 Windows.
-2. Master connected and can type, but not slave refer to [Split Keyboard Halves Unable to Pair](https://zmk.dev/docs/troubleshooting#split-keyboard-halves-unable-to-pair).
-3. You may compile the reset.uf2 yourself or get it from [setting reset.uf2](https://drive.google.com/file/d/1r3C8MBEVbgs5SK3Hc2CyoOIaiAPLB_zp/view?usp=drive_link).
-4. The board is pre-flashed with the [mouse-native.uf2](https://drive.google.com/drive/folders/1EStNUWT_zY0m-xmcMmOKRE_ifORbUOOl). You may always use these to test the board.
-5. No key is registering: have you toggled the power button? (if you have one)
-
-</br>
-
-## Light indicator from Supermini MCU
-1. Blue light: you are connected to usb c and the board is charging
-2. Slight blue light blinking: you are connected to usb c but not connected to battery. Toggle power button to allow charging.
-3. Blink red once: when you toggle the power button on
-4. Flashing red: no firmware flashed to the mcu yet
-
-## Light indicator from Nicenano v2 MCU
-1. Blue light: you are connected to usb c and the board is charging
-2. Blue blinking: bootloader mode, no firmware is loaded
-   
-</br>
-
-## Advanced user
-- 36 keys (change to `&five_column_transform` in `corne.keymap`, delete outer columns in keymap)
-- mousekeys enabled for advanced users, please go to [Corne zmk mousekeys repo](https://github.com/superxc3/corne-wireless-view-zmk-config/blob/master/README.md).
-- Miryoku layout just head to [miryoku_zmk](https://github.com/manna-harbour/miryoku_zmk), follow their guides: [Quickstart](https://github.com/manna-harbour/miryoku_zmk/tree/master/docs/quickstart).
-
-
-
-
-
-
-
+[ZMK v0.3.0](https://github.com/zmkfirmware/zmk/releases/tag/v0.3.0) and the [KeyPeek modules](config/west.yml) are pinned for repeatable builds. [build.yaml](build.yaml) enables Studio with locking and Raw HID on the left only. [corne.conf](config/corne.conf) holds display, radio and debounce settings. [corne.json](config/corne.json) describes key positions for visual editors.

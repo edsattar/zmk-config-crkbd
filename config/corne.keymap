@@ -30,8 +30,8 @@
             bindings = <
 &kp TAB        &kp Q  &kp W  &kp E         &kp R      &kp T              &kp Y             &kp U       &kp I         &kp O    &kp P      &kp BACKSPACE
 &mt LCTRL ESC  &kp A  &kp S  &kp D         &kp F      &kp G              &kp H             &kp J       &kp K         &kp L    &kp SEMI   &kp SQT
-&kp LSHFT      &kp Z  &kp X  &kp C         &kp V      &kp B              &kp N             &kp M       &kp COMMA     &kp DOT  &kp SLASH  &kp ENTER
-                             &mt LALT ESC  &lt 1 TAB  &mt LCTRL SPACE    &mt RSHIFT ENTER  &lt 2 BSPC  &mt LWIN ESC
+&kp LSHFT      &kp Z  &kp X  &kp C         &kp V      &kp B              &kp N             &kp M       &kp COMMA     &kp DOT  &kp FSLH   &kp ENTER
+                             &mt LALT ESC  &lt 1 TAB  &mt LCTRL SPACE    &mt RSHFT  ENTER  &lt 2 BSPC  &mt LWIN ESC
             >;
         };
 
@@ -39,7 +39,7 @@
         lower_layer {
             display-name = "Lower";
             bindings = <
-&trans  &bt BT_NXT  &kp N1  &kp N2        &kp N3  &kp C_NEXT    &trans      &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &trans     &trans  &trans
+&trans  &bt BT_NXT  &kp N1  &kp N2        &kp N3  &kp C_NEXT    &trans      &kp C_BRI_DN          &kp C_BRI_UP          &trans     &trans  &trans
 &trans  &bt BT_CLR  &kp N4  &kp N5        &kp N6  &kp C_PP      &kp LEFT    &kp DOWN              &kp UP                &kp RIGHT  &trans  &trans
 &trans  &bt BT_PRV  &kp N7  &kp N8        &kp N9  &kp C_PREV    &kp C_MUTE  &kp C_VOL_DN          &kp C_VOL_UP          &trans     &trans  &trans
                             &kp NUMBER_0  &trans  &trans        &trans      &mo 3                 &to 4
@@ -50,9 +50,9 @@
         raise_layer {
             display-name = "Raise";
             bindings = <
-&trans  &kp TILDE  &kp EXCL       &kp AT        &kp HASH   &trans    &kp LBKT        &kp RBKT         &kp UNDERSCORE  &kp PLUS          &kp DOUBLE_QUOTES  &trans
-&trans  &kp GRAVE  &kp DOLLAR     &kp PERCENT   &kp CARET  &trans    &kp LPAR        &kp RPAR         &kp MINUS       &kp EQUAL         &kp APOS           &trans
-&trans  &trans     &kp AMPERSAND  &kp ASTERISK  &trans     &trans    &kp LEFT_BRACE  &kp RIGHT_BRACE  &kp LESS_THAN   &kp GREATER_THAN  &kp BSLH           &trans
+&trans  &kp TILDE  &kp EXCL       &kp AT        &kp HASH   &trans    &kp LBKT        &kp RBKT         &kp UNDER       &kp PLUS          &kp DQT            &trans
+&trans  &kp GRAVE  &kp DLLR       &kp PRCNT     &kp CARET  &trans    &kp LPAR        &kp RPAR         &kp MINUS       &kp EQUAL         &kp APOS           &trans
+&trans  &trans     &kp AMPS       &kp ASTRK     &trans     &trans    &kp LBRC        &kp RBRC         &kp LT          &kp GT            &kp BSLH           &trans
                                   &trans        &trans     &trans    &trans          &trans           &trans
             >;
         };
